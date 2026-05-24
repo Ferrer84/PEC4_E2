@@ -1,0 +1,39 @@
+<div class="list-container">
+  <div class="toolbar">
+    <h1>Art Institute of Chicago</h1>
+    <div class="view-toggle">
+      <button mat-icon-button
+              [color]="viewMode === 'cards' ? 'primary' : undefined"
+              (click)="setView('cards')">
+        <mat-icon>view_module</mat-icon>
+      </button>
+      <button mat-icon-button
+              [color]="viewMode === 'table' ? 'primary' : undefined"
+              (click)="setView('table')">
+        <mat-icon>view_list</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="spinner-wrapper">
+      <mat-spinner></mat-spinner>
+    </div>
+  }
+
+  @if (!loading && viewMode === 'cards') {
+    <div class="cards-grid">
+      @for (artwork of artworks; track artwork.id) {
+        <app-card [artwork]="artwork" (artworkClick)="navigateTo($event)"></app-card>
+      }
+    </div>
+  }
+
+  @if (!loading && viewMode === 'table') {
+    <div class="table-view">
+      @for (artwork of artworks; track artwork.id) {
+        <app-grid [artwork]="artwork" (artworkClick)="navigateTo($event)"></app-grid>
+      }
+    </div>
+  }
+</div>

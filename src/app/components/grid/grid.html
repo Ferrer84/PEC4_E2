@@ -1,0 +1,8 @@
+<div class="grid-row" (click)="onClick()">
+  <img [src]="imageUrl"
+       [alt]="artwork.thumbnail?.alt_text || artwork.title"
+       class="thumbnail">
+  <span class="id">{{ artwork.id }}</span>
+  <span class="title">{{ artwork.title }}</span>
+  <span class="artist">{{ artwork.artist_display }}</span>
+</div>

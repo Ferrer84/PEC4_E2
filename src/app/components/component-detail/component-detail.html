@@ -1,0 +1,24 @@
+@if (artwork) {
+  <div class="detail-container">
+    <div class="detail-header">
+      <h1>{{ artwork.title }}</h1>
+      <button mat-raised-button color="primary" (click)="goBack()">Back</button>
+    </div>
+
+    <img [src]="imageUrl" [alt]="artwork.title" class="full-image">
+
+    <mat-accordion class="details-accordion">
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Show all details</mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="details-body">
+          <p><strong>Artist:</strong> {{ artwork.artist_display }}</p>
+          <p><strong>Date:</strong> {{ artwork.date_display }}</p>
+          <p><strong>Description:</strong> {{ artwork.description }}</p>
+          <p><strong>Credit line:</strong> {{ artwork.credit_line }}</p>
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+}

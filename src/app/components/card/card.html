@@ -1,0 +1,10 @@
+<mat-card class="artwork-card" (click)="onClick()">
+  <img mat-card-image
+       [src]="imageUrl"
+       [alt]="artwork.thumbnail?.alt_text || artwork.title">
+  <mat-card-content>
+    <p class="id">ID: {{ artwork.id }}</p>
+    <h3 class="title">{{ artwork.title }}</h3>
+    <p class="artist">{{ artwork.artist_display }}</p>
+  </mat-card-content>
+</mat-card>
